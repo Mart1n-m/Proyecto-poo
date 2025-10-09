@@ -1,1 +1,22 @@
+# Carpetas generadas automáticamente
+target/
+bin/
+out/
 
+# Archivos de configuración local
+application.properties
+*.env
+*.local
+
+# Archivos temporales del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos del entorno de desarrollo
+.idea/
+.vscode/
+*.iml
+
+# Otros archivos que no deben versionarse
+*.log
+*.class
