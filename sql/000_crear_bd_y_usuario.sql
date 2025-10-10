@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS login_poo
 
 -- Crear usuario de aplicación con privilegios mínimos sobre esta BD
 -- Cambiá 'app_user' y 'AppPass!2025' por los que quieras
-CREATE USER IF NOT EXISTS 'app_user'@'%' IDENTIFIED BY 'AppPass!2025';
+CREATE USER IF NOT EXISTS 'martin'@'%' IDENTIFIED BY 'martin';
 
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX
 ON login_poo.* TO 'app_user'@'%';
