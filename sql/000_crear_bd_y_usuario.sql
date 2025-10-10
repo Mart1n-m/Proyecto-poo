@@ -8,6 +8,6 @@ CREATE DATABASE IF NOT EXISTS login_poo
 CREATE USER IF NOT EXISTS 'martin'@'%' IDENTIFIED BY 'martin';
 
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX
-ON login_poo.* TO 'app_user'@'%';
+ON login_poo.* TO 'martin'@'%';
 
 FLUSH PRIVILEGES;
