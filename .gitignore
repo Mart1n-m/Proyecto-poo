@@ -23,3 +23,6 @@ Thumbs.db
 
 # Ignorar configuraciones locales
 application.properties
+
+# Ignorar usuario REAL
+/sql/000_crear_bd_y_usuario_privado.sql
