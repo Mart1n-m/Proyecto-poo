@@ -20,3 +20,6 @@ Thumbs.db
 # Otros archivos que no deben versionarse
 *.log
 *.class
+
+# Ignorar configuraciones locales
+application.properties
