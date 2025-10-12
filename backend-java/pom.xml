@@ -31,7 +31,23 @@
     </dependency>
   </dependencies>
 
-  <!-- Para poder ejecutar `Principal` con `mvn exec:java` -->
+  <!-- SparkJava (HTTP server) -->
+  <dependency>
+    <groupId>com.sparkjava</groupId>
+    <artifactId>spark-core</artifactId>
+    <version>2.9.4</version>
+  </dependency>
+
+  <!-- Gson (JSON) -->
+  <dependency>
+    <groupId>com.google.code.gson</groupId>
+    <artifactId>gson</artifactId>
+    <version>2.10.1</version>
+  </dependency>
+</dependencies>
+
+<!-- para ejecutar una clase distinta sin tocar el POM fijo -->
+<!-- podés usar -Dexec.mainClass=... -->
   <build>
     <plugins>
       <plugin>
