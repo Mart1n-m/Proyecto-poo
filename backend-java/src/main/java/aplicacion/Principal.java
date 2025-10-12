@@ -1,37 +1,35 @@
 package aplicacion;
 
-import infraestructura.BaseDeDatos;
+import dominio.Usuario;
+import infraestructura.JdbcRepositorioUsuarios;
+import infraestructura.RepositorioUsuarios;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.Statement;
-
-/**
- * Principal
- *  - Abre conexión a MySQL.
- *  - Hace USE login_poo y muestra las tablas existentes.
- */
 public class Principal {
-
     public static void main(String[] args) {
-        System.out.println("Prueba de conexión a MySQL…");
+        System.out.println("Pruebas RepositorioUsuarios…");
 
-        try (Connection con = BaseDeDatos.obtener().conexion();
-             Statement st = con.createStatement()) {
+        RepositorioUsuarios repo = new JdbcRepositorioUsuarios();
 
-            System.out.println("✅ Conectado correctamente.");
+        // 1) Buscar por login (nombre de usuario o email)
+        repo.buscarPorLogin("admin").ifPresentOrElse(
+            u -> System.out.println("Encontrado por usuario: " + u),
+            () -> System.out.println("No existe admin")
+        );
 
-            st.execute("USE login_poo");
-            try (ResultSet rs = st.executeQuery("SHOW TABLES")) {
-                System.out.println("Tablas en login_poo:");
-                while (rs.next()) {
-                    System.out.println(" - " + rs.getString(1));
-                }
+        repo.buscarPorLogin("admin@demo.com").ifPresentOrElse(
+            u -> System.out.println("Encontrado por email: " + u),
+            () -> System.out.println("No existe por email")
+        );
+
+        // 2) (Opcional) Asignar rol ADMIN al admin si no lo tiene
+        repo.buscarPorLogin("admin").ifPresent(u -> {
+            boolean yaEsAdmin = u.getRoles().stream().anyMatch(r -> "ADMIN".equals(r.getNombre()));
+            if (!yaEsAdmin) {
+                repo.asignarRol(u.getId(), "ADMIN");
+                System.out.println("Rol ADMIN asignado al admin.");
             }
+        });
 
-        } catch (Exception e) {
-            System.err.println("❌ Error de conexión: " + e.getMessage());
-            e.printStackTrace();
-        }
+        System.out.println("Listo.");
     }
 }
