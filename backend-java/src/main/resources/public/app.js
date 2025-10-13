@@ -1,4 +1,5 @@
-const API = 'http://localhost:5050';
+// const API = 'http://localhost:5050';
+const API = ''; // ahora usa el mismo origen (Spark)
 
 const form = document.getElementById('form-login');
 const salida = document.getElementById('salida');
