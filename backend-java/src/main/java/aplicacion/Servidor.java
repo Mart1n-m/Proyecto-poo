@@ -18,25 +18,34 @@ import java.util.Objects;
 import static spark.Spark.*;
 
 public class Servidor {
+
     private static final Gson gson = new Gson();
 
     public static void main(String[] args) {
+        System.out.println("Servidor HTTP en http://localhost:8080");
+
+        // Puerto
         port(8080);
+
+        // CORS mínimo para desarrollo
         enableCORS();
 
-        // Opción A (desarrollo): carpeta externa ../frontend
+        // Opción A: servir estáticos desde carpeta externa ../frontend
         externalStaticFileLocation("../frontend");
 
+        // Dependencias del dominio
         RepositorioUsuarios repoUsuarios = new JdbcRepositorioUsuarios();
         RepositorioIntentosAcceso repoIntentos = new JdbcRepositorioIntentosAcceso();
         EncriptadorContrasena encriptador = new BCryptEncriptador(12);
         ServicioAutenticacion auth = new ServicioAutenticacion(repoUsuarios, repoIntentos, encriptador);
 
+        // Healthcheck
         get("/api/salud", (req, res) -> {
             res.type("application/json");
             return "{\"ok\":true}";
         });
 
+        // Login
         post("/api/login", (req, res) -> {
             res.type("application/json");
 
@@ -76,3 +85,4 @@ public class Servidor {
         });
     }
 }
+
