@@ -13,6 +13,7 @@ import spark.Filter;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import static spark.Spark.*;
 
@@ -20,33 +21,28 @@ public class Servidor {
     private static final Gson gson = new Gson();
 
     public static void main(String[] args) {
-        // Puerto del backend
         port(8080);
-
-        // CORS mínimo para desarrollo (si servís el HTML como file:// o desde otro puerto)
         enableCORS();
 
-        // Opción A: servir estáticos desde carpeta externa ../frontend
+        // Opción A (desarrollo): carpeta externa ../frontend
         externalStaticFileLocation("../frontend");
 
-        // Inyección manual (simple) de dependencias
         RepositorioUsuarios repoUsuarios = new JdbcRepositorioUsuarios();
         RepositorioIntentosAcceso repoIntentos = new JdbcRepositorioIntentosAcceso();
         EncriptadorContrasena encriptador = new BCryptEncriptador(12);
         ServicioAutenticacion auth = new ServicioAutenticacion(repoUsuarios, repoIntentos, encriptador);
 
-        // Healthcheck
         get("/api/salud", (req, res) -> {
             res.type("application/json");
             return "{\"ok\":true}";
         });
 
-        // Login
         post("/api/login", (req, res) -> {
             res.type("application/json");
-            Map<?,?> body = gson.fromJson(req.body(), Map.class);
-            String login = body.getOrDefault("login", "").toString();
-            String password = body.getOrDefault("password", "").toString();
+
+            Map<String, Object> body = gson.fromJson(req.body(), Map.class);
+            String login    = Objects.toString(body.get("login"), "");
+            String password = Objects.toString(body.get("password"), "");
 
             ResultadoAutenticacion r = auth.iniciarSesion(login, password, req.ip(), req.userAgent());
 
