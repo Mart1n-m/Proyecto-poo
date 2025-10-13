@@ -18,73 +18,59 @@ import java.util.Objects;
 import static spark.Spark.*;
 
 public class Servidor {
+  private static final Gson gson = new Gson();
 
-    private static final Gson gson = new Gson();
+  public static void main(String[] args) {
+    port(5050);
+    staticFiles.location("/public"); // sirve /index.html desde resources/public
+    get("/", (req, res) -> {
+      res.redirect("/index.html");
+      return null;
+    });
 
-    public static void main(String[] args) {
-        System.out.println("Servidor HTTP en http://localhost:5050");
+    // CORS básico (por las dudas)
+    options("/*", (req, res) -> {
+      res.header("Access-Control-Allow-Origin", "*");
+      return "OK";
+    });
+    before((Filter) (req, res) -> res.header("Access-Control-Allow-Origin", "*"));
 
-        // Puerto
-        port(5050);
+    // Salud
+    get("/api/salud", (q, r) -> {
+      r.type("application/json");
+      return "{\"ok\":true}";
+    });
 
-        // CORS mínimo para desarrollo
-        enableCORS();
+    // ===== Dependencias de dominio =====
+    RepositorioUsuarios repoU = new JdbcRepositorioUsuarios();
+    RepositorioIntentosAcceso repoI = new JdbcRepositorioIntentosAcceso();
+    EncriptadorContrasena enc = new BCryptEncriptador(12);
+    ServicioAutenticacion auth = new ServicioAutenticacion(repoU, repoI, enc);
 
-        // Opción A: servir estáticos desde carpeta externa ../public
-        staticFiles.location("/public"); // ahora Spark sirve los archivos desde resources/public
-        get("/", (req, res) -> { res.redirect("/index.html"); return null; }); // redirige raíz a index.html
+    // ===== LOGIN =====
+    post("/api/login", (req, res) -> {
+      res.type("application/json");
+      Map<String, Object> body = gson.fromJson(req.body(), Map.class);
+      String login = Objects.toString(body.get("login"), "");
+      String password = Objects.toString(body.get("password"), "");
 
+      ResultadoAutenticacion rta = auth.iniciarSesion(login, password, req.ip(), req.userAgent());
 
-        // Dependencias del dominio
-        RepositorioUsuarios repoUsuarios = new JdbcRepositorioUsuarios();
-        RepositorioIntentosAcceso repoIntentos = new JdbcRepositorioIntentosAcceso();
-        EncriptadorContrasena encriptador = new BCryptEncriptador(12);
-        ServicioAutenticacion auth = new ServicioAutenticacion(repoUsuarios, repoIntentos, encriptador);
+      Map<String, Object> out = new HashMap<>();
+      out.put("exito", rta.isExito());
+      out.put("motivo", rta.getMotivo());
+      if (rta.getUsuario() != null) {
+        Map<String, Object> u = new HashMap<>();
+        u.put("id", rta.getUsuario().getId());
+        u.put("usuario", rta.getUsuario().getNombreUsuario());
+        u.put("email", rta.getUsuario().getEmail());
+        u.put("roles", rta.getUsuario().getRoles());
+        out.put("usuario", u);
+      }
+      return gson.toJson(out);
+    });
 
-        // Healthcheck
-        get("/api/salud", (req, res) -> {
-            res.type("application/json");
-            return "{\"ok\":true}";
-        });
-
-        // Login
-        post("/api/login", (req, res) -> {
-            res.type("application/json");
-
-            Map<String, Object> body = gson.fromJson(req.body(), Map.class);
-            String login    = Objects.toString(body.get("login"), "");
-            String password = Objects.toString(body.get("password"), "");
-
-            ResultadoAutenticacion r = auth.iniciarSesion(login, password, req.ip(), req.userAgent());
-
-            Map<String, Object> out = new HashMap<>();
-            out.put("exito", r.isExito());
-            out.put("motivo", r.getMotivo());
-            if (r.getUsuario() != null) {
-                Map<String, Object> u = new HashMap<>();
-                u.put("id", r.getUsuario().getId());
-                u.put("usuario", r.getUsuario().getNombreUsuario());
-                u.put("email", r.getUsuario().getEmail());
-                u.put("roles", r.getUsuario().getRoles());
-                out.put("usuario", u);
-            }
-            return gson.toJson(out);
-        });
-    }
-
-    private static void enableCORS() {
-        options("/*", (req, res) -> {
-            String reqHeaders = req.headers("Access-Control-Request-Headers");
-            if (reqHeaders != null) res.header("Access-Control-Allow-Headers", reqHeaders);
-            String reqMethod = req.headers("Access-Control-Request-Method");
-            if (reqMethod != null) res.header("Access-Control-Allow-Methods", reqMethod);
-            return "OK";
-        });
-        before((Filter) (req, res) -> {
-            res.header("Access-Control-Allow-Origin", "*");
-            res.header("Access-Control-Allow-Credentials", "true");
-            res.header("Access-Control-Allow-Headers", "Content-Type,Authorization");
-        });
-    }
+    awaitInitialization();
+    System.out.println("Servidor en http://127.0.0.1:5050  (index en /index.html)");
+  }
 }
-
