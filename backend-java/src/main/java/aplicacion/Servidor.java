@@ -22,16 +22,18 @@ public class Servidor {
     private static final Gson gson = new Gson();
 
     public static void main(String[] args) {
-        System.out.println("Servidor HTTP en http://localhost:8080");
+        System.out.println("Servidor HTTP en http://localhost:5050");
 
         // Puerto
-        port(8080);
+        port(5050);
 
         // CORS mínimo para desarrollo
         enableCORS();
 
-        // Opción A: servir estáticos desde carpeta externa ../frontend
-        externalStaticFileLocation("../frontend");
+        // Opción A: servir estáticos desde carpeta externa ../public
+        staticFiles.location("/public"); // ahora Spark sirve los archivos desde resources/public
+        get("/", (req, res) -> { res.redirect("/index.html"); return null; }); // redirige raíz a index.html
+
 
         // Dependencias del dominio
         RepositorioUsuarios repoUsuarios = new JdbcRepositorioUsuarios();
