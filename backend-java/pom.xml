@@ -46,6 +46,20 @@
   </dependency>
 </dependencies>
 
+<!-- HTTP microserver -->
+<dependency>
+  <groupId>com.sparkjava</groupId>
+  <artifactId>spark-core</artifactId>
+  <version>2.9.4</version>
+</dependency>
+
+<!-- JSON -->
+<dependency>
+  <groupId>com.google.code.gson</groupId>
+  <artifactId>gson</artifactId>
+  <version>2.10.1</version>
+</dependency>
+
 <!-- para ejecutar una clase distinta sin tocar el POM fijo -->
 <!-- podés usar -Dexec.mainClass=... -->
   <build>
