@@ -1,4 +1,3 @@
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
@@ -16,59 +15,44 @@
   </properties>
 
   <dependencies>
-    <!-- Conector JDBC para MySQL -->
+    <!-- JDBC MySQL -->
     <dependency>
       <groupId>mysql</groupId>
       <artifactId>mysql-connector-java</artifactId>
       <version>8.0.33</version>
     </dependency>
 
-    <!-- Bcrypt (lo usaremos en el paso de seguridad) -->
+    <!-- BCrypt -->
     <dependency>
       <groupId>org.mindrot</groupId>
       <artifactId>jbcrypt</artifactId>
       <version>0.4</version>
     </dependency>
+
+    <!-- SparkJava (HTTP server) -->
+    <dependency>
+      <groupId>com.sparkjava</groupId>
+      <artifactId>spark-core</artifactId>
+      <version>2.9.4</version>
+    </dependency>
+
+    <!-- Gson (JSON) -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>2.10.1</version>
+    </dependency>
   </dependencies>
 
-  <!-- SparkJava (HTTP server) -->
-  <dependency>
-    <groupId>com.sparkjava</groupId>
-    <artifactId>spark-core</artifactId>
-    <version>2.9.4</version>
-  </dependency>
-
-  <!-- Gson (JSON) -->
-  <dependency>
-    <groupId>com.google.code.gson</groupId>
-    <artifactId>gson</artifactId>
-    <version>2.10.1</version>
-  </dependency>
-</dependencies>
-
-<!-- HTTP microserver -->
-<dependency>
-  <groupId>com.sparkjava</groupId>
-  <artifactId>spark-core</artifactId>
-  <version>2.9.4</version>
-</dependency>
-
-<!-- JSON -->
-<dependency>
-  <groupId>com.google.code.gson</groupId>
-  <artifactId>gson</artifactId>
-  <version>2.10.1</version>
-</dependency>
-
-<!-- para ejecutar una clase distinta sin tocar el POM fijo -->
-<!-- podés usar -Dexec.mainClass=... -->
   <build>
     <plugins>
+      <!-- Ejecutar clases con -Dexec.mainClass=... -->
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>exec-maven-plugin</artifactId>
         <version>3.1.0</version>
         <configuration>
+          <!-- por defecto corre Principal; para Servidor usamos -Dexec.mainClass -->
           <mainClass>aplicacion.Principal</mainClass>
         </configuration>
       </plugin>
