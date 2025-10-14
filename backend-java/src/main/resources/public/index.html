@@ -2,29 +2,41 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Login POO</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link href="styles.css" rel="stylesheet" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="contenedor">
-    <h1>Login POO</h1>
+  <main class="viewport">
+    <section class="card" aria-labelledby="t-login">
+      <div class="card-head">
+        <div class="avatar" aria-hidden="true">👤</div>
+        <h1 id="t-login" class="title">Login</h1>
+      </div>
 
-    <form id="form-login">
-      <label>
-        Usuario o Email
-        <input type="text" id="login" required />
-      </label>
+      <form id="form-login" class="form" autocomplete="off">
+        <label class="field">
+          <span class="label">Usuario o Email</span>
+          <input id="login" name="login" type="text" inputmode="email" required />
+        </label>
 
-      <label>
-        Contraseña
-        <input type="password" id="password" required />
-      </label>
+        <label class="field">
+          <span class="label">Contraseña</span>
+          <input id="password" name="password" type="password" required />
+        </label>
+      </form>
 
-      <button type="submit">Iniciar sesión</button>
-    </form>
+      <!-- salida técnica (oculta por defecto) -->
+      <pre id="salida" class="output" hidden aria-live="polite"></pre>
+    </section>
 
-    <pre id="salida" class="salida"></pre>
+    <!-- burbuja con botón (en la parte inferior) -->
+    <div class="bubble-cta">
+      <button class="btn-pill" form="form-login" type="submit">Iniciar sesión</button>
+    </div>
+
+    <!-- contenedor de toasts -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
   </main>
 
   <script src="app.js"></script>
