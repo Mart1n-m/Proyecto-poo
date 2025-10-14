@@ -1,2 +1,202 @@
-08/10/25
-Se crea el proyecto en Github para organizar todos los archivos, el diseño, roles de desarrolladores y objetivo del proyecto.
+🧭 Bitácora – Sprint 1: Desarrollo del Sistema de Login (POO)
+
+duración: del martes 7 al martes 15 de octubre de 2025
+equipo:
+
+* Martín Mekekiuk (líder técnico)
+* Leandro Acosta (front-end y back-end)
+* Bruno López (documentación y soporte técnico)
+
+------------------------------------------------------------------------
+
+🔹 Día 1 – Martes 7/10
+Objetivo: Crear el repositorio base y definir la planificación general.
+
+Actividades realizadas:
+
+* Se crea el proyecto en GitHub para organizar todos los archivos, el diseño, los roles de los desarrolladores y la visión y objetivos del proyecto.
+* Se redacta la visión del sistema: construir un login adaptable, modular y reutilizable.
+* Se define la metodología de trabajo basada en POO, principios SOLID y patrones de diseño.
+* Se planifica la estructura de carpetas:
+
+  ```
+  /login-poo/
+   ├─ documentacion/
+   ├─ sql/
+   ├─ backend-java/
+   └─ frontend/
+  ```
+
+
+🔹 Día 2 – Miércoles 8/10
+Objetivo: Crear la base de datos y comprender su estructura.
+
+Actividades:
+
+* Diseño del esquema MySQL con tablas usuarios, roles y usuarios_roles.
+* Creación de scripts SQL iniciales (000 a 003).
+* Instalación y configuración de MySQL Workbench.
+* Pruebas de conexión con distintos usuarios y privilegios.
+
+Errores detectados:
+
+* Error de conexión inicial (“Can’t connect to MySQL”).
+  Solución: ajustar usuario/contraseña y verificar puerto 3306.
+
+
+🔹 Día 3 – Jueves 9/10
+Objetivo: Implementar la capa de infraestructura y establecer la conexión con la base de datos.
+
+Actividades:
+
+* Creación de la clase BaseDeDatos.java aplicando el patrón Singleton.
+* Carga de configuración desde application.properties.
+* Explicación y uso del archivo .gitignore para ocultar credenciales.
+* Pruebas exitosas de conexión.
+
+Errores corregidos:
+
+* Configuración incompleta en application.properties.
+  Solución: agregar db.url, db.user y db.pass con datos reales.
+
+
+
+🔹 Día 4 – Viernes 10/10
+Objetivo: Configurar y compilar el backend con Maven.
+
+Actividades:
+
+* Configuración de pom.xml con Spark Java, Gson, MySQL Connector y BCrypt.
+* Compilación del proyecto con mvn clean compile.
+* Corrección de errores de sintaxis en el pom.xml.
+
+Errores:
+
+* Non-parseable POM: dependencias fuera de bloque <dependencies>.
+  Solución: reordenar correctamente el XML y validar el esquema.
+
+
+
+🔹 Día 5 – Sábado 11/10
+Objetivo: Realizar pruebas unitarias y validar el repositorio de usuarios.
+
+Actividades:
+
+* Ejecución de pruebas sobre RepositorioUsuarios.
+* Validación de operaciones de lectura y escritura.
+* Solución del error “Public Key Retrieval is not allowed” mediante ajuste en la cadena JDBC (useSSL=false&allowPublicKeyRetrieval=true).
+
+
+
+🔹 Día 6 – Domingo 12/10
+Objetivo: Implementar la auditoría de intentos de acceso.
+
+Actividades:
+
+* Creación del script 004_login_auditoria.sql.
+* Corrección de sintaxis MySQL utilizando DELIMITER y bloques BEGIN…END.
+* Implementación de RepositorioIntentosAcceso para registrar cada intento.
+* Explicación del uso del campo user_agent para identificar navegador y dispositivo.
+
+Errores corregidos:
+
+* Error 1064: uso de IF fuera de bloque.
+  Solución: encapsular la lógica dentro de un procedimiento almacenado.
+
+
+🔹 Día 7 – Lunes 13/10
+Objetivo: Integrar el front-end y levantar el servidor.
+
+Actividades:
+
+* Creación de Servidor.java con Spark Java.
+* Configuración del puerto 5050 y rutas /api/salud, /api/login e index.html.
+* Reubicación del front-end dentro de src/main/resources/public.
+* Prueba exitosa de login y auditoría automática en la base de datos.
+
+Errores y soluciones:
+
+* Error 404 Not Found: ruta incorrecta de archivos estáticos. Solución: usar staticFiles.location("/public").
+* Unknown column 'user_agent': columna faltante. Solución: ejecutar la versión corregida de 004_login_auditoria.sql.
+
+
+🔹 Día 8 – Martes 14/10
+Objetivo: Consolidar la versión estable y preparar la demo y Cierre del sprint 1 y análisis para el siguiente ciclo.
+
+Actividades:
+
+* Validación completa del login y auditoría en BD.
+* Revisión de registros en intentos_acceso desde Workbench.
+* Verificación del correcto funcionamiento del front y back.
+* Actualización de la documentación y visión técnica del sistema.
+* Se realiza la revisión del sistema en conjunto.
+* Se validan todos los requerimientos funcionales y no funcionales.
+* Se redacta la bitácora técnica y se establecen los objetivos del próximo sprint.
+
+Resultado actual:
+
+* Login funcional con validación bcrypt y registro de auditoría.
+* Arquitectura modular y extensible.
+* Integración total del front-end con el backend.
+* Backend estable, front-end operativo y base de datos funcional.
+* Proyecto listo para expandirse hacia autenticación avanzada y gestión de usuarios.
+
+------------------------------------------------------------------------
+
+ ✅ Requerimientos funcionales alcanzados
+
+| Código | Descripción                           | Estado |
+| :----- | :------------------------------------ | :----- |
+| RF-01  | Autenticación por usuario/email       | ✔      |
+| RF-02  | Encriptación de contraseñas (bcrypt)  | ✔      |
+| RF-03  | Registro de intentos de acceso        | ✔      |
+| RF-04  | Usuario ADMIN inicial y roles básicos | ✔      |
+| RF-05  | Respuesta JSON uniforme               | ✔      |
+| RF-06  | Integración front-end → back-end      | ✔      |
+| RF-07  | Auditoría (user agent, IP, timestamp) | ✔      |
+
+
+⚙️ Requerimientos no funcionales alcanzados
+
+| Código | Descripción                               | Estado |
+| :----- | :---------------------------------------- | :----- |
+| RNF-01 | Uso de POO y principios SOLID             | ✔      |
+| RNF-02 | Patrones: Singleton, Repository, Strategy | ✔      |
+| RNF-03 | Estructura modular y escalable            | ✔      |
+| RNF-04 | Documentación y versionado GitHub         | ✔      |
+| RNF-05 | Configuración por archivos de propiedades | ✔      |
+| RNF-06 | Logs y mensajes de error claros           | ✔      |
+| RNF-07 | Compatibilidad Windows / Linux            | ✔      |
+
+
+🚧 Principales errores y cómo se resolvieron
+
+| Error                                     | Causa                                      | Solución                                                   |
+| :---------------------------------------- | :----------------------------------------- | :--------------------------------------------------------- |
+| No se podía conectar a MySQL desde Java   | Configuración de URL incompleta            | Agregar `allowPublicKeyRetrieval=true` en JDBC             |
+| Compilación fallida de POM                | Dependencias fuera de bloques              | Reordenar XML y validar schema                             |
+| 404 en Spark                              | Ubicación de archivos estáticos incorrecta | Usar `staticFiles.location("/public")`                     |
+| “Unknown column 'user_agent'”             | Script SQL incompleto                      | Reemplazar `004_login_auditoria.sql` por versión con ALTER |
+| Workbench error 1064 (IF fuera de bloque) | Procedimiento mal formado                  | Incluir `DELIMITER` y `BEGIN…END`                          |
+
+
+🏁 Estado al cierre del Sprint 1
+
+* Backend funcional con conexión estable y pruebas superadas.
+* Login operativo, validación bcrypt, auditoría completa.
+* Front-end conectado y respondiendo correctamente.
+* Base de datos estructurada con relaciones usuarios-roles-auditoría.
+
+
+🚀 Objetivos propuestos para el Sprint 2
+
+| Nº | Objetivo                             | Detalle                                                                    |
+| :- | :----------------------------------- | :------------------------------------------------------------------------- |
+| 1  | Implementar JWT + Refresh Tokens     | Mantener sesiones seguras, endpoints `/api/me`, `/api/refresh`, `/api/logout`. |
+| 2  | Gestión de usuarios (solo ADMIN)     | Altas/bajas/modificaciones, roles dinámicos.                                   |
+| 3  | Middleware de autorización           | Validar permisos por rol antes de acceder a rutas.                             |
+| 4  | Rate limiting / lockout              | Bloquear temporalmente después de N intentos fallidos.                         |
+| 5  | Empaquetado y despliegue             | Generar JAR ejecutable y configurar variables de entorno.                      |
+| 6  | Pruebas unitarias e integración      | Validar repositorios y servicios principales.                                  |
+
+Con esto tu documentación del **Sprint 1** queda completa y coherente: muestra la evolución técnica, los aprendizajes y una proyección clara para el próximo sprint.
