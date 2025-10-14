@@ -1,13 +1,189 @@
-* { box-sizing: border-box; font-family: system-ui, sans-serif; }
-body { margin: 0; background: #0b1020; color: #e9eefb; }
-.contenedor { max-width: 420px; margin: 8vh auto; padding: 24px;
-  background: #121a35; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-h1 { margin-top: 0; }
-label { display: block; margin: 12px 0; font-size: 14px; }
-input { width: 100%; padding: 10px 12px; margin-top: 6px; border: 1px solid #2b3a6b;
-  background: #101a33; color: #e9eefb; border-radius: 10px; }
-button { width: 100%; padding: 12px; margin-top: 16px; border: 0; border-radius: 10px;
-  cursor: pointer; background: #3b82f6; color: white; font-weight: 600; }
-button:hover { background: #2563eb; }
-.salida { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 10px;
-  margin-top: 16px; min-height: 80px; }
+/* =========  PALETA ========= */
+:root{
+  --c1:#190019;
+  --c2:#2B124C;
+  --c3:#522B5B;
+  --c4:#854F6C;
+  --c5:#DFB6B2;
+  --c6:#FBE4D8;
+
+  --radius:22px;
+  --shadow-lg: 0 22px 46px rgba(0,0,0,.35);
+  --shadow-md: 0 12px 26px rgba(0,0,0,.25);
+  --shadow-sm: 0 6px 14px rgba(0,0,0,.18);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  color:#1c1c1e;
+}
+
+/* ======== FONDO ======== */
+.viewport{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:28px 18px 72px;
+  background:
+    radial-gradient(1200px 600px at 50% 0%, rgba(133,79,108,.25), transparent 60%),
+    linear-gradient(180deg, var(--c1) 0%, var(--c2) 35%, var(--c3) 70%, var(--c4) 100%);
+}
+
+/* ======== CARD principal (ligeramente translúcida) ======== */
+.card{
+  position:relative;
+  width:min(520px, 94vw);
+  background: rgba(251,228,216,.92);        /* var(--c6) con transparencia */
+  -webkit-backdrop-filter: saturate(140%) blur(6px);
+          backdrop-filter: saturate(140%) blur(6px);
+  border:1px solid rgba(223,182,178,.7);     /* var(--c5) */
+  border-radius: calc(var(--radius) + 4px);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+}
+
+/* Cabecera */
+.card-head{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  margin-bottom:14px;
+}
+.avatar{
+  width:72px; height:72px;
+  display:grid; place-items:center;
+  border-radius:50%;
+  background: linear-gradient(180deg, var(--c5), #fff);
+  color:#333; font-size:34px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.15);
+}
+.title{
+  margin:0;
+  font-weight:700;
+  letter-spacing:.3px;
+  text-align:center;
+  color:#2a2440;
+}
+
+/* ======== FORM ======== */
+.form{ display:grid; gap:18px; }
+
+.field{ display:grid; gap:8px; }
+.label{ font-size:.95rem; color:#4a3f5a; }
+input{
+  width:100%;
+  border:1px solid rgba(230,215,209,.9);
+  background:#fff;
+  color:#1c1c1e;
+  border-radius:14px;
+  padding:14px;
+  outline:none;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+input:focus{
+  border-color: var(--c4);
+  box-shadow: 0 0 0 4px rgba(133,79,108,.18);
+}
+
+/* ======== SALIDA TÉCNICA (oculta por defecto) ======== */
+.output{
+  margin-top:16px;
+  background:#fff;
+  border:1px solid #eadbd7;
+  color:#2a2440;
+  border-radius:12px;
+  padding:14px;
+  max-height:280px;
+  overflow:auto;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+/* ======== BURBUJA CON BOTÓN (dock en la parte inferior) ======== */
+.bubble-cta{
+  position:fixed;
+  left:50%;
+  bottom:32px;
+  transform:translateX(-50%);
+  width:auto;
+  display:flex;
+  justify-content:center;
+  pointer-events:none;
+}
+
+.btn-pill{
+  pointer-events:auto;
+  padding:16px 32px;
+  border:0;
+  border-radius:9999px;
+  background: linear-gradient(180deg, var(--c5), var(--c6));
+  color:#2a2440;
+  font-weight:700;
+  letter-spacing:.3px;
+  cursor:pointer;
+  box-shadow: 0 18px 28px rgba(82,43,91,.45), 0 10px 16px rgba(25,0,25,.28);
+  transition: transform .05s ease, filter .2s ease;
+  font-size:1rem;
+  white-space:nowrap;
+}
+
+.btn-pill:hover{ 
+  filter: brightness(0.95);
+}
+
+.btn-pill:active{ 
+  transform: translateY(1px); 
+}
+
+/* ======== TOAST (pop-up) ======== */
+.toast{
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  min-width: min(560px, 92vw);
+  padding: 14px 16px;
+  border-radius: 14px;
+  color: #2a2440;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+  backdrop-filter: saturate(140%) blur(4px);
+}
+
+/* estados con la misma paleta, ~70–85% de opacidad */
+.toast.ok{
+  background: rgba(223,182,178,.85);   /* var(--c5) */
+  border: 1px solid rgba(223,182,178,.9);
+}
+.toast.error{
+  background: rgba(133,79,108,.85);    /* var(--c4) */
+  color:#fff;
+  border: 1px solid rgba(133,79,108,.95);
+}
+.toast.warn{
+  background: rgba(82,43,91,.80);      /* var(--c3) */
+  color:#fff;
+  border: 1px solid rgba(82,43,91,.95);
+}
+
+/* animación mostrar/ocultar */
+.toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.hide{
+  opacity: 0;
+  transform: translateX(-50%) translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important}
+}
