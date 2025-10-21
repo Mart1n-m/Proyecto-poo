@@ -1,0 +1,27 @@
+
+
+package dominio;
+
+public final class Permiso {
+    private final Long id;
+    private final String recurso; // e.g. "usuarios"
+    private final String accion;  // e.g. "leer", "crear", "eliminar"
+    private final String descripcion;
+
+    public Permiso(Long id, String recurso, String accion, String descripcion) {
+        this.id = id;
+        this.recurso = recurso;
+        this.accion = accion;
+        this.descripcion = descripcion;
+    }
+
+    public Long getId() { return id; }
+    public String getRecurso() { return recurso; }
+    public String getAccion() { return accion; }
+    public String getDescripcion() { return descripcion; }
+
+    @Override
+    public String toString() {
+        return "Permiso{" + id + "," + recurso + ":" + accion + "}";
+    }
+}
